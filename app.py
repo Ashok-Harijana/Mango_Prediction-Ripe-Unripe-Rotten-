@@ -47,7 +47,7 @@ st.info("This application uses HOG feature extraction and an Artificial Neural N
 
 uploaded_file = st.file_uploader(
     "Choose a mango image",
-    type=["jpg", "jpeg", "png"]
+    type=["jpg", "jpeg", "png","jfif"]
 )
 
 # -------------------------------
