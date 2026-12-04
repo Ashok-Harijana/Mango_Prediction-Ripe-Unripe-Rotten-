@@ -89,7 +89,15 @@ if uploaded_file is not None:
             features = np.array(features).reshape(1, -1)
 
             # Scale features
-            features_scaled = scaler.transform(features)
+            features_scaled = scaler.transform(features)           
+            st.write("HOG feature count:", features.shape[1])
+            st.write("Scaler expected features:", scaler.n_features_in_)
+            st.write("Model input shape:", model.input_shape)
+
+            prediction = model.predict(features_scaled, verbose=0)[0]
+
+            st.write("Raw prediction values:", prediction.tolist())
+            st.write("Encoder classes:", encoder.classes_.tolist())
 
             # Predict class probabilities
             prediction = model.predict(
